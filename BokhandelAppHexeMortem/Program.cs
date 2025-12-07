@@ -705,7 +705,7 @@ namespace BokhandelAppHexeMortem
                 Console.Clear();
                 Console.ForegroundColor = ConsoleColor.Green;
 
-             
+
                 string[] pose1 = {
         "     (⌐■_■)   ",
         "      /▌   ",
@@ -724,7 +724,7 @@ namespace BokhandelAppHexeMortem
         "       / \\   ",
     };
 
-                
+
                 void ShowPose(string[] pose)
                 {
                     Console.Clear();
@@ -742,7 +742,7 @@ namespace BokhandelAppHexeMortem
                 Thread.Sleep(700);
                 Console.Clear();
 
-              
+
                 int centerX = Console.WindowWidth / 2;
                 void CenteredLine(string text, int delay = 10)
                 {
@@ -758,7 +758,7 @@ namespace BokhandelAppHexeMortem
 
                 void Pause(int ms) => Thread.Sleep(ms);
 
-               
+
                 CenteredLine("==== Thank you for testing my DB ====", 7);
                 Pause(300);
                 Console.WriteLine();
@@ -791,7 +791,7 @@ namespace BokhandelAppHexeMortem
                     Thread.Sleep(200);
                 }
             }
-            
+
         }
     }
 }

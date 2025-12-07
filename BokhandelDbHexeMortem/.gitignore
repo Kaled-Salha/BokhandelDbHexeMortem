@@ -1,0 +1,17 @@
+﻿appsettings.json
+appsettings.Development.json
+
+bin/
+obj/
+
+.vscode/
+
+*.user
+*.suo
+
+*.log
+
+*.mdf
+*.ldf
+
+*.bak

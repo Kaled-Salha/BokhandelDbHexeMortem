@@ -1,5 +1,8 @@
-﻿using BokhandelDbHexeMortem.Models;
+﻿using System.IO;
+using BokhandelDbHexeMortem.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+
 
 namespace BokhandelDbHexeMortem.Data
 {
@@ -7,8 +10,17 @@ namespace BokhandelDbHexeMortem.Data
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=BokhandelHexeDb;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False");
+            if (!optionsBuilder.IsConfigured)
+            {
+                var config = new ConfigurationBuilder()
+                    .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+                    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                    .Build();
+
+                optionsBuilder.UseSqlServer(config.GetConnectionString("BokhandelHexeDb"));
+            }
         }
+
 
         public DbSet<Author> Authors { get; set; }
         public DbSet<Book> Books { get; set; }
